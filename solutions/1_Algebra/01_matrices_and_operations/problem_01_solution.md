@@ -1,75 +1,88 @@
-# Matrices and Operations
+### Exercise 1. Matrix Size and Entries
 
-## Exercise 1. Matrix Dimensions, Entries, Rows, and Columns
-
-## Question
-
-Consider the two matrices
+**Problem Statement:**
+Given
 
 $$
-A = \begin{pmatrix} 2 & -1 & 4 \\ 0 & 5 & -3 \end{pmatrix} \quad \text{and} \quad B = \begin{pmatrix} 1 & 3 \\ -2 & 4 \\ 6 & 0 \end{pmatrix}.
+A = \begin{pmatrix}
+2 & -1 & 3 \\
+0 & 4 & 5
+\end{pmatrix},
+\qquad
+B = \begin{pmatrix}
+1 & 0 \\
+-2 & 3 \\
+4 & 1
+\end{pmatrix}.
 $$
 
-Determine the size (dimensions) of each matrix, find the entries $a_{12}$, $a_{23}$, $b_{21}$, and $b_{32}$, and write out the second row of $A$ and the second column of $B$.
+1. State the sizes of matrices $A$ and $B$.
+2. Read off the entries $a_{12}$, $a_{23}$, $b_{21}$, and $b_{32}$.
+3. Write the second row of $A$ and the first column of $B$ as vectors.
 
-## Solution
+---
 
-**Step 1: Determine the size of each matrix**
+#### Step-by-Step Solution
 
-The size of a matrix is written as $m \times n$, where $m$ is the number of rows and $n$ is the number of columns:
+##### 1. Sizes of Matrices $A$ and $B$
+The size of a matrix is given in the form $\text{number of rows} \times \text{number of columns}$.
 
-- Matrix $A$ has $2$ horizontal rows and $3$ vertical columns, so its size is
-
-$$
-\text{size}(A) = 2 \times 3.
-$$
-
-- Matrix $B$ has $3$ horizontal rows and $2$ vertical columns, so its size is
+* Matrix $A$ has $2$ rows and $3$ columns, so its size is:
 
 $$
-\text{size}(B) = 3 \times 2.
+2 \times 3
 $$
 
-**Step 2: Identify the four requested entries**
-
-Using the standard index notation $m_{ij}$, where $i$ denotes the row index and $j$ denotes the column index:
-
-- The entry $a_{12}$ lies in row $1$, column $2$ of $A$:
+* Matrix $B$ has $3$ rows and $2$ columns, so its size is:
 
 $$
-a_{12} = -1.
+3 \times 2
 $$
 
-- The entry $a_{23}$ lies in row $2$, column $3$ of $A$:
+##### 2. Reading Off the Specified Entries
+For a matrix $M$, the entry $m_{ij}$ lies in the $i$-th row and $j$-th column.
+
+* $a_{12}$ (row $1$, column $2$ of $A$):
 
 $$
-a_{23} = -3.
+a_{12} = -1
 $$
 
-- The entry $b_{21}$ lies in row $2$, column $1$ of $B$:
+* $a_{23}$ (row $2$, column $3$ of $A$):
 
 $$
-b_{21} = -2.
+a_{23} = 5
 $$
 
-- The entry $b_{32}$ lies in row $3$, column $2$ of $B$:
+* $b_{21}$ (row $2$, column $1$ of $B$):
 
 $$
-b_{32} = 0.
+b_{21} = -2
 $$
 
-**Step 3: Extract the requested row and column vectors**
-
-Reading across the second horizontal row of $A$ produces the $1 \times 3$ row vector:
+* $b_{32}$ (row $3$, column $2$ of $B$):
 
 $$
-\mathbf{r}_2(A) = \begin{pmatrix} 0 & 5 & -3 \end{pmatrix}.
+b_{32} = 1
 $$
 
-Reading down the second vertical column of $B$ produces the $3 \times 1$ column vector:
+##### 3. Second Row of $A$ and First Column of $B$ as Vectors
+A single row or single column can be written as a vector (row vector or column vector).
+
+* **Second row of $A$** (as a row vector):
 
 $$
-\mathbf{c}_2(B) = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}.
+\begin{pmatrix}
+0 & 4 & 5
+\end{pmatrix}
 $$
 
-**Explanation:** Matrix dimensions specify the grid layout ($m \times n$), while double-subscript indexing $m_{ij}$ uniquely locates each entry by intersecting its horizontal row $i$ with its vertical column $j$.
+* **First column of $B$** (as a column vector):
+
+$$
+\begin{pmatrix}
+1 \\
+-2 \\
+4
+\end{pmatrix}
+$$
