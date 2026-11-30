@@ -1,51 +1,63 @@
-# Matrices and Operations
+### Exercise 3. When Can Matrices Be Multiplied?
 
-## Exercise 1. Matrix Dimensions, Entries, Rows, and Columns
-
-## Question
-
-Consider the matrices
+**Problem Statement:**
+The matrix sizes are
 
 $$
-A = \begin{pmatrix} 2 & -1 & 4 \\ 0 & 3 & 5 \end{pmatrix} \quad \text{and} \quad B = \begin{pmatrix} 1 & 2 \\ -3 & 0 \\ 4 & 6 \end{pmatrix}.
+A_{2\times3},\qquad B_{3\times4},\qquad C_{4\times2},\qquad D_{2\times2}.
 $$
 
-State the sizes (dimensions) of both matrices, identify four specific entries (one from each row/column position), and extract a row vector and a column vector.
-
-## Solution
-
-**Step 1: Determine the sizes of both matrices**
-
-A matrix with $m$ rows and $n$ columns has size $m \times n$. Counting rows and columns directly gives:
+For the products
 
 $$
-\text{size}(A) = 2 \times 3, \qquad \text{size}(B) = 3 \times 2.
+AB,\ BA,\ BC,\ CB,\ AC,\ CA,\ AD,\ DA
 $$
 
-Matrix $A$ has $2$ horizontal rows and $3$ vertical columns, whereas matrix $B$ has $3$ horizontal rows and $2$ vertical columns.
+determine whether they are defined. If so, state the size of the result. Justify each decision using the dimension compatibility condition.
 
-**Step 2: Identify four entries**
+---
 
-Using standard row-column indexing $a_{ij}$ (row $i$, column $j$) and $b_{ij}$ (row $i$, column $j$), we locate four entries across the two matrices:
+#### Step-by-Step Solution
 
-$$
-a_{11} = 2, \qquad a_{13} = 4, \qquad b_{21} = -3, \qquad b_{32} = 6.
-$$
+##### Dimension Compatibility Condition
+A matrix product $M_{m\times n} N_{p\times q}$ is **defined** if and only if the number of columns of the first matrix equals the number of rows of the second matrix ($n = p$). When defined, the resulting product matrix has size $m \times q$ (outer dimensions). If $n \neq p$, the product is **undefined**.
 
-Each entry is read by moving down to row $i$ and across to column $j$ in the corresponding matrix.
+##### 1. Product $AB$
+* Sizes: $A_{2\times3}$ and $B_{3\times4}$.
+* Inner dimensions: $3$ and $3$ (equal).
+* **Result:** **Defined**, with size $2\times4$.
 
-**Step 3: Extract a row vector and a column vector**
+##### 2. Product $BA$
+* Sizes: $B_{3\times4}$ and $A_{2\times3}$.
+* Inner dimensions: $4$ and $2$ (not equal).
+* **Result:** **Undefined** because the number of columns of $B$ ($4$) does not equal the number of rows of $A$ ($2$).
 
-Taking the second row of $A$ gives the horizontal row vector:
+##### 3. Product $BC$
+* Sizes: $B_{3\times4}$ and $C_{4\times2}$.
+* Inner dimensions: $4$ and $4$ (equal).
+* **Result:** **Defined**, with size $3\times2$.
 
-$$
-r_2 = \begin{pmatrix} 0 & 3 & 5 \end{pmatrix}.
-$$
+##### 4. Product $CB$
+* Sizes: $C_{4\times2}$ and $B_{3\times4}$.
+* Inner dimensions: $2$ and $3$ (not equal).
+* **Result:** **Undefined** because the number of columns of $C$ ($2$) does not equal the number of rows of $B$ ($3$).
 
-Taking the first column of $B$ gives the vertical column vector:
+##### 5. Product $AC$
+* Sizes: $A_{2\times3}$ and $C_{4\times2}$.
+* Inner dimensions: $3$ and $4$ (not equal).
+* **Result:** **Undefined** because the number of columns of $A$ ($3$) does not equal the number of rows of $C$ ($4$).
 
-$$
-c_1 = \begin{pmatrix} 1 \\ -3 \\ 4 \end{pmatrix}.
-$$
+##### 6. Product $CA$
+* Sizes: $C_{4\times2}$ and $A_{2\times3}$.
+* Inner dimensions: $2$ and $2$ (equal).
+* **Result:** **Defined**, with size $4\times3$.
 
-**Explanation:** Matrix dimensions specify the domain and codomain shapes of linear transformations, individual entries isolate local coefficients by row-column coordinates, and row or column vectors extract one-dimensional slices along a single index direction.
+##### 7. Product $AD$
+* Sizes: $A_{2\times3}$ and $D_{2\times2}$.
+* Inner dimensions: $3$ and $2$ (not equal).
+* **Result:** **Undefined** because the number of columns of $A$ ($3$) does not equal the number of rows of $D$ ($2$).
+
+##### 8. Product $DA$
+* Sizes: $D_{2\times2}$ and $A_{2\times3}$.
+* Inner dimensions: $2$ and $2$ (equal).
+* **Result:** **Defined**, with size $2\times3$.
